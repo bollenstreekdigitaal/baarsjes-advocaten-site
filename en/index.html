@@ -812,6 +812,7 @@
     {"@context":"https://schema.org","@type":"LegalService","name":"Advocatenkantoor de Baarsjes","url":"https://baarsjes-advocaten.nl/","telephone":"+31206181046","email":"info@baarsjes-advocaten.nl","address":{"@type":"PostalAddress","streetAddress":"Hoofdweg 180-hs","postalCode":"1057 DD","addressLocality":"Amsterdam","addressCountry":"NL"},"areaServed":"Amsterdam","availableLanguage":["nl","en","fr","de"]}
     </script>
     <link rel="stylesheet" href="/css/site.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1097,6 +1098,7 @@
                         <label for="bericht">Your message</label>
                         <textarea id="bericht" name="bericht" required placeholder="Briefly describe what you need help with..."></textarea>
                     </div>
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAADfizN2jmXuQ5mdb" data-language="en"></div>
                     <button type="submit" class="form-submit">Send message</button>
 <p class="form-error" hidden role="alert" style="margin-top:12px;color:#a33;font-size:.95rem;">Your message was not sent. Please try again or call us on <a href="tel:0206181046">020 – 618 10 46</a>.</p>
 <p class="form-note" style="margin-top:12px;font-size:.85rem;color:var(--text-light,#555);">Please do not send confidential documents through this form. Our <a href="/en/privacy/">privacy statement</a> explains how we handle your data.</p>
@@ -1163,6 +1165,7 @@
             success.classList.add('show');
         } catch (err) {
             // Never claim success when the message did not arrive
+            if (window.turnstile) window.turnstile.reset();
             errBox.hidden = false;
             btn.disabled = false;
         }
